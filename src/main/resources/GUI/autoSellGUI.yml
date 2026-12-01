@@ -13,10 +13,6 @@ special-slots:
   - 10-16
   - 19-25
   - 28-34
-commands:
-  - "autosell"
-  - "as"
-open-permission: "rseller.menu.auto_sell"
 autosell_item:
   name: "&f{item_name}"
   autosell-enchanted: true

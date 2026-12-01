@@ -1,9 +1,5 @@
 title: "&8Редактор -> {item_id}"
 size: 54
-commands:
-  - "itemedit"
-  - "ie"
-open-permission: "rseller.menu.item_edit"
 
 items:
   item_display:
