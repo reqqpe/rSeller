@@ -2,12 +2,11 @@ package my.reqqpe.rseller.commands;
 
 import my.reqqpe.rseller.Main;
 import my.reqqpe.rseller.managers.MenuManager;
+import my.reqqpe.rseller.menu.AbstractMenu;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
-import java.util.Set;
 
 
 public class SellCommand implements CommandExecutor {
@@ -21,18 +20,15 @@ public class SellCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!(sender instanceof Player player)) return false;
+        if (!(sender instanceof Player player)) return true;
 
-        String openedGUI = plugin.getMainConfig().getSellCommand();
-        Set<String> allowed = Set.of("mainGUI", "allSellGUI", "autoSellGUI");
-        String guiToOpen = allowed.contains(openedGUI) ? openedGUI : "mainGUI";
-
-        switch (guiToOpen) {
-            case "allSellGUI" -> MenuManager.openMenu("allSellGUI", player);
-            case "autoSellGUI" -> MenuManager.openMenu("autoSellGUI", player);
-            case "mainGUI" -> MenuManager.openMenu("mainGUI", player);
+        AbstractMenu menu = MenuManager.getMenu("mainGUI");
+        if (menu != null) {
+            menu.openMenu(player);
+        } else {
+            player.sendMessage("§cМеню не найдено: mainGUI");
+            plugin.getLogger().warning("Menu not found: mainGUI");
         }
-
         return true;
     }
 }

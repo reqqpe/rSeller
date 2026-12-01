@@ -3,6 +3,10 @@ size: 54
 
 special-slots:
   - 0-44
+commands:
+  - "itemlist"
+  - "items"
+open-permission: "rseller.menu.item_list"
 
 items:
   add_item:

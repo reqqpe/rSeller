@@ -12,10 +12,6 @@
 # Вики плагина: https://reqqpe.gitbook.io/rseller
 # ДС: https://dsc.gg/rplugins
 
-
-# Какое меню будет открывать команда /<buyer|seller|sell>
-sell-command: "mainGUI" # Такие же названия как у GUI файлов (allSellGUI, mainGUI, autoSellGUI)
-
 metrics: true
 update-check: true
 
@@ -95,3 +91,11 @@ sounds:
   no-sell: "BLOCK_NOTE_BLOCK_BASS"
   no-sell-volume: 1.0
   no-sell-pitch: 1.0
+
+commands:
+  rseller:
+    name: rseller
+    aliases: [sa, ba, buyadmin, selladmin, rs]
+  autosell:
+    name: autosell
+    aliases: [autos]

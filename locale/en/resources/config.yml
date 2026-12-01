@@ -10,9 +10,6 @@
 # Plugin Wiki: https://reqqpe.gitbook.io/rseller
 # Discord: https://dsc.gg/rplugins
 
-# Which menu should the /<buyer|seller|sell> command open?
-sell-command: "mainGUI" # Same names as GUI files (allSellGUI, mainGUI, autoSellGUI)
-
 metrics: true
 update-check: true
 

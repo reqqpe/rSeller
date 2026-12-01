@@ -16,6 +16,10 @@ size: 54
 # Слоты, в которые подставляются записи лога
 special-slots:
   - 0-44
+commands:
+  - "selllog"
+  - "selllogs"
+open-permission: "rseller.menu.sell_log"
 
 # Шаблон одной записи лога
 # Материал берётся из item_id (если совпадает с Material) или fallback-material

@@ -67,7 +67,11 @@ public class AutoSellMenu extends AbstractMenu implements Listener {
 
 
     public void openMenu(Player player) {
-        if (!player.hasPermission("rSeller.autosell")) {
+        String permission = getOpenPermission();
+        if (permission == null || permission.isBlank()) {
+            permission = "rSeller.autosell";
+        }
+        if (!player.hasPermission(permission)) {
             String message = plugin.getMessageConfig().getNoPermission();
             player.sendMessage(Colorizer.color(message));
             player.closeInventory();

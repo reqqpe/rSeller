@@ -11,6 +11,10 @@ title: "&8Скупщик -> Универсальный скупщик"
 size: 54
 special-slots:
   - 0-44
+commands:
+  - "allsell"
+  - "sellall"
+open-permission: "rseller.menu.all_sell"
 
 
 update_interval: 40 # 20 тиков -> 1 секунда (обновляет предметы если есть параметр update: true у предмета)

@@ -11,6 +11,9 @@
 title: "&8Скупщик -> Выбор скупщика"
 size: 27
 special-slots: [] # Нет смысла что-то указывать( просто отсутствует обработка )
+commands:
+  - "sell"
+open-permission: "rseller.menu.main"
 
 items:
   autosell:

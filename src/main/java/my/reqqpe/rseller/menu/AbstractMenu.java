@@ -53,8 +53,37 @@ public abstract class AbstractMenu {
     protected abstract String getMenuId();
 
 
+    public List<String> getMenuCommands() {
+        List<String> commands = new ArrayList<>();
+        FileConfiguration config = getGuiConfig();
+        if (config.isList("commands")) {
+            commands.addAll(config.getStringList("commands"));
+        } else if (config.contains("command")) {
+            String single = config.getString("command");
+            if (single != null && !single.isBlank()) {
+                commands.add(single);
+            }
+        }
+        return commands;
+    }
+
+    protected String getOpenPermission() {
+        FileConfiguration config = getGuiConfig();
+        return config.getString("open-permission", "");
+    }
+
+
     public void openMenu(Player player) {
         this.guiConfig = getGuiConfig();
+
+        String permission = getOpenPermission();
+        if (permission != null && !permission.isBlank() && !player.hasPermission(permission)) {
+            String noPermMsg = plugin.getMessageConfig().getNoPermission();
+            if (noPermMsg != null && !noPermMsg.isBlank()) {
+                player.sendMessage(Colorizer.color(noPermMsg));
+            }
+            return;
+        }
 
         String title = Colorizer.color(guiConfig.getString("title", "Скупщик"));
         int size = guiConfig.getInt("size", 54);

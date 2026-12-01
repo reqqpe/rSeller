@@ -6,6 +6,7 @@ import my.reqqpe.rseller.configs.CustomConfig;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @Getter
@@ -17,8 +18,8 @@ public class MainConfig extends CustomConfig {
     private SoundsSection sounds;
     private boolean metrics;
     private boolean updateCheck;
-    private String sellCommand;
     private Set<String> menusIds;
+    private Map<String, List<String>> commandAliases;
 
     public MainConfig(Main plugin) {
         super(plugin, "config.yml");
@@ -32,8 +33,45 @@ public class MainConfig extends CustomConfig {
         sounds = new SoundsSection();
         metrics = getBoolean("metrics", true);
         updateCheck = getBoolean("update-check", true);
-        sellCommand = getString("sell-command", "mainGUI");
         menusIds = new HashSet<>(getStringList("registered-menus"));
+        commandAliases = new java.util.HashMap<>();
+        org.bukkit.configuration.ConfigurationSection sec = config.getConfigurationSection("commands");
+        if (sec != null) {
+            for (String key : sec.getKeys(false)) {
+                commandAliases.put(key, getStringList("commands." + key + ".aliases"));
+                if (!commandAliases.get(key).isEmpty()) continue;
+                // allow shorthand list
+                if (sec.isList(key)) {
+                    commandAliases.put(key, sec.getStringList(key));
+                }
+            }
+        }
+    }
+
+    public String getCommandName(String key, String def) {
+        org.bukkit.configuration.ConfigurationSection sec = config.getConfigurationSection("commands." + key);
+        if (sec != null && sec.isString("name")) return sec.getString("name", def);
+        // shorthand: commands.<key> could be string name? 
+        String s = config.getString("commands." + key, null);
+        if (s != null && !s.isBlank()) return s;
+        return def;
+    }
+
+    public List<String> getCommandAliasesOrSelf(String key, String def) {
+        org.bukkit.configuration.ConfigurationSection sec = config.getConfigurationSection("commands." + key);
+        List<String> res = new java.util.ArrayList<>();
+        if (sec != null) {
+            if (sec.isList("aliases")) res.addAll(sec.getStringList("aliases"));
+            else if (config.isList("commands." + key + ".aliases")) res.addAll(config.getStringList("commands." + key + ".aliases"));
+        }
+        if (res.isEmpty()) {
+            // fallback to old format
+            res.addAll(getCommandAliases(key));
+        }
+        return res;
+    }
+    public List<String> getCommandAliases(String name) {
+        return commandAliases.getOrDefault(name, java.util.Collections.emptyList());
     }
 
     @Getter
